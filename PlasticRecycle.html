@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoPlastic - Sell Your Plastic & Save Environment</title>
+     <link rel="icon" href="./logo.png">
+    <style>
+        :root {
+            --color-primary: #10b981;
+            --color-primary-dark: #059669;
+            --color-secondary: #3b82f6;
+            --color-danger: #ef4444;
+            --color-warning: #f59e0b;
+            --color-text: #1f2937;
+            --color-text-light: #6b7280;
+            --color-bg: #f9fafb;
+            --color-white: #ffffff;
+            --color-border: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--color-danger);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            /* background: linear-gradient(135deg, rgba(16, 185, 129, 0.9) 0%, rgba(5, 150, 105, 0.9) 100%), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%2310b981" width="1200" height="600"/><circle fill="%23059669" cx="200" cy="100" r="150" opacity="0.3"/><circle fill="%23059669" cx="800" cy="400" r="200" opacity="0.3"/></svg>'); */
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+           
+           
+        }
+        #home{
+             background-image: url(./tree.webp);
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+             backdrop-filter: blur(5px);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s;
+        }
+
+        .cta-button {
+            background: white;
+            color: var(--color-primary);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Benefits Section */
+        .benefits {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--color-text-light);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--color-primary);
+        }
+
+        /* Impact Stats */
+        .impact-stats {
+            background: linear-gradient(135deg, var(--color-danger) 0%, #dc2626 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+        }
+
+        .impact-stats h3 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h4 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Products Section */
+        .products {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .category-tab {
+            padding: 0.75rem 1.5rem;
+            background: white;
+            border: 2px solid var(--color-border);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .category-tab:hover, .category-tab.active {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+            transform: scale(1.05);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+        }
+
+        .product-info p {
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .unit {
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .quantity-selector button {
+            width: 35px;
+            height: 35px;
+            border: 2px solid var(--color-border);
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .quantity-selector button:hover {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            padding: 0.5rem;
+            font-weight: bold;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--color-primary-dark);
+            transform: scale(1.02);
+        }
+
+        .add-to-cart-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            animation: fadeIn 0.3s;
+        }
+
+        .cart-modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cart-content {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideInDown 0.3s;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .close-cart {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-text-light);
+            transition: color 0.3s;
+        }
+
+        .close-cart:hover {
+            color: var(--color-danger);
+        }
+
+        .cart-items {
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--color-bg);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h4 {
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-price {
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        .remove-item {
+            color: var(--color-danger);
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+
+        .remove-item:hover {
+            opacity: 0.7;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background: var(--color-bg);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .cart-total h3 {
+            font-size: 1.5rem;
+        }
+
+        .total-amount {
+            font-size: 2rem;
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: var(--color-primary-dark);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 2rem;
+            color: var(--color-text-light);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .contact-container {
+            background: white;
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .contact-intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .contact-intro h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+
+        .contact-intro p {
+            color: var(--color-text-light);
+            font-size: 1.1rem;
+        }
+
+        .contact-form {
+            max-width: 500px;
+            margin: 0 auto 3rem;
+            padding: 2rem;
+            background: var(--color-bg);
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .contact-details {
+            display: none;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            color: white;
+            border-radius: 15px;
+            animation: slideInUp 0.5s;
+        }
+
+        .contact-details.show {
+            display: block;
+        }
+
+        .contact-details h3 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+
+        .contact-info h4 {
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .contact-info a:hover {
+            opacity: 0.8;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-text);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav >
+            <div class="logo">♻️ EcoPlastic</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#benefits">Why Sell</a></li>
+                <li><a href="#products">Sell Plastic</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home"  style="scroll-margin-top: 80px">
+        <h1  style="text-shadow: 10px 10px 10px black;">Turn Your Plastic Waste Into Cash 💰</h1>
+        <p  style="text-shadow: 5px 5px 5px black;">Help save the environment and earn money by selling your plastic waste to us</p>
+        <button class="cta-button" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">
+            Start Selling Now
+        </button>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" style="scroll-margin-top: 80px"  id="benefits" >
+        <h2 class="section-title">Why Sell Your Plastic to Us?</h2>
+        <p class="section-subtitle">Make a positive impact while earning money</p>
+
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🌍</div>
+                <h3>Save Our Planet</h3>
+                <p>Prevent plastic from polluting oceans, rivers, and landfills. Every kilogram counts!</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🐢</div>
+                <h3>Protect Wildlife</h3>
+                <p>Save animals from plastic ingestion and entanglement. Your action saves lives.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">💵</div>
+                <h3>Earn Money</h3>
+                <p>Get paid instantly for your plastic waste. Turn trash into cash!</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">♻️</div>
+                <h3>Support Recycling</h3>
+                <p>Help create a circular economy by ensuring plastics are properly recycled.</p>
+            </div>
+        </div>
+
+        <!-- Impact Stats -->
+        <div class="impact-stats" >
+            <h3>⚠️ The Plastic Crisis - Why We Need You</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h4>1M+</h4>
+                    <p>Marine animals die annually from plastic</p>
+                </div>
+                <div class="stat-item">
+                    <h4>8M</h4>
+                    <p>Tons of plastic enter oceans yearly</p>
+                </div>
+                <div class="stat-item">
+                    <h4>450</h4>
+                    <p>Years for plastic to decompose</p>
+                </div>
+                <div class="stat-item">
+                    <h4>91%</h4>
+                    <p>Of plastic isn't recycled</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" style="scroll-margin-top: 80px" id="products">
+        <h2 class="section-title">Select Your Plastic Type</h2>
+        <p class="section-subtitle">Choose the type and quantity of plastic you want to sell</p>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs">
+            <button class="category-tab active" onclick="filterCategory('all')">All Types</button>
+            <button class="category-tab" onclick="filterCategory('bottles')">Bottles</button>
+            <button class="category-tab" onclick="filterCategory('containers')">Containers</button>
+            <button class="category-tab" onclick="filterCategory('bags')">Bags</button>
+            <button class="category-tab" onclick="filterCategory('others')">Others</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be dynamically generated -->
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <span class="close-cart" onclick="toggleCart()">✕</span>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">
+                    <p>🛒 Your cart is empty</p>
+                    <p>Start adding plastic items to sell!</p>
+                </div>
+            </div>
+            <div class="cart-total">
+                <h3>Total You'll Receive:</h3>
+                <span class="total-amount" id="totalAmount">₹0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact" style="scroll-margin-top: 80px">
+        <div class="contact-container">
+            <div class="contact-intro">
+                <h2>Need Help? Contact Us! 📞</h2>
+                <p>Having issues or questions? We're here to help you!</p>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="customerName">Your Name *</label>
+                    <input type="text" id="customerName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerMobile">Your Mobile Number *</label>
+                    <input type="tel" id="customerMobile" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" required>
+                </div>
+                <button type="button" class="submit-btn" onclick="submitContactForm()">
+                    Get Contact Details
+                </button>
+            </div>
+
+            <!-- Contact Details (Hidden Initially) -->
+            <div class="contact-details" id="contactDetails">
+                <h3>✅ Our Contact Information</h3>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">👤</div>
+                    <div class="contact-info">
+                        <h4>Contact Person</h4>
+                        <p>Tanguturi Sunny</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-info">
+                        <h4>Mobile Number</h4>
+                        <p><a href="tel:+918106020442">8106020442</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-info">
+                        <h4>Email Address</h4>
+                        <p><a href="mailto:tanguturisunny5@gmail.com">tanguturisunny5@gmail.com</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">⏰</div>
+                    <div class="contact-info">
+                        <h4>Available Hours</h4>
+                        <p>Mon - Sat: 9 AM - 6 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 EcoPlastic Recycling. Together we can make a difference! 🌱</p>
+    </footer>
+
+    <script>
+        // Products Data
+        const products = [
+            {
+                id: 1,
+                name: 'PET Bottles',
+                category: 'bottles',
+                icon: '🍾',
+                price: 20,
+                unit: 'per kg',
+                description: 'Clear plastic bottles (water, soda, juice bottles)',
+                color: '#3b82f6'
+            },
+            {
+                id: 2,
+                name: 'HDPE Bottles',
+                category: 'bottles',
+                icon: '🧴',
+                price: 18,
+                unit: 'per kg',
+                description: 'Milk jugs, shampoo bottles, cleaning product bottles',
+                color: '#8b5cf6'
+            },
+            {
+                id: 3,
+                name: 'Plastic Containers',
+                category: 'containers',
+                icon: '📦',
+                price: 15,
+                unit: 'per kg',
+                description: 'Food containers, storage boxes, lunch boxes',
+                color: '#ec4899'
+            },
+            {
+                id: 4,
+                name: 'Plastic Bags',
+                category: 'bags',
+                icon: '🛍️',
+                price: 12,
+                unit: 'per kg',
+                description: 'Shopping bags, grocery bags, packaging bags',
+                color: '#f59e0b'
+            },
+            {
+                id: 5,
+                name: 'Plastic Cups',
+                category: 'containers',
+                icon: '🥤',
+                price: 16,
+                unit: 'per kg',
+                description: 'Disposable cups, yogurt cups, food packaging',
+                color: '#10b981'
+            },
+            {
+                id: 6,
+                name: 'Plastic Lids',
+                category: 'others',
+                icon: '⭕',
+                price: 14,
+                unit: 'per kg',
+                description: 'Bottle caps, container lids, jar covers',
+                color: '#ef4444'
+            },
+            {
+                id: 7,
+                name: 'Plastic Toys',
+                category: 'others',
+                icon: '🧸',
+                price: 10,
+                unit: 'per kg',
+                description: 'Old plastic toys, action figures, plastic games',
+                color: '#06b6d4'
+            },
+            {
+                id: 8,
+                name: 'Plastic Wrap',
+                category: 'bags',
+                icon: '📄',
+                price: 11,
+                unit: 'per kg',
+                description: 'Cling wrap, bubble wrap, packaging materials',
+                color: '#a855f7'
+            }
+        ];
+
+        let cart = [];
+        let currentCategory = 'all';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+        });
+
+        // Render Products
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const filteredProducts = currentCategory === 'all' 
+                ? products 
+                : products.filter(p => p.category === currentCategory);
+
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card" data-category="${product.category}">
+                    <div class="product-image" style="background: linear-gradient(135deg, ${product.color}, ${product.color}99);">
+                        ${product.icon}
+                    </div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p>${product.description}</p>
+                        <div class="product-price">
+                            <span class="price">₹${product.price}</span>
+                            <span class="unit">${product.unit}</span>
+                        </div>
+                        <div class="quantity-selector">
+                            <button onclick="decreaseQuantity(${product.id})">-</button>
+                            <input type="number" id="qty-${product.id}" class="quantity-input" value="1" min="1" max="100">
+                            <button onclick="increaseQuantity(${product.id})">+</button>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart(${product.id})">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Category
+        function filterCategory(category) {
+            currentCategory = category;
+            renderProducts();
+
+            // Update active tab
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Quantity Controls
+        function increaseQuantity(productId) {
+            const input = document.getElementById(`qty-${productId}`);
+            input.value = Math.min(parseInt(input.value) + 1, 100);
+        }
+
+        function decreaseQuantity(productId) {
+            const input = document.getElementById(`qty-${productId}`);
+            input.value = Math.max(parseInt(input.value) - 1, 1);
+        }
+
+        // Add to Cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const quantity = parseInt(document.getElementById(`qty-${productId}`).value);
+
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: quantity
+                });
+            }
+
+            updateCart();
+            
+            // Show success feedback
+            const btn = event.target;
+            btn.textContent = '✓ Added!';
+            btn.style.background = '#10b981';
+            setTimeout(() => {
+                btn.textContent = 'Add to Cart';
+                btn.style.background = '';
+            }, 1000);
+        }
+
+        // Update Cart
+        function updateCart() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const totalAmount = document.getElementById('totalAmount');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            cartCount.textContent = totalItems;
+            totalAmount.textContent = `₹${total}`;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <p>🛒 Your cart is empty</p>
+                        <p>Start adding plastic items to sell!</p>
+                    </div>
+                `;
+            } else {
+                cartItems.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item">
+                        <div style="font-size: 2rem;">${item.icon}</div>
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>${item.quantity} kg × ₹${item.price}</p>
+                            <span class="cart-item-price">₹${item.price * item.quantity}</span>
+                        </div>
+                        <span class="remove-item" onclick="removeFromCart(${index})">✕</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Remove from Cart
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        // Toggle Cart Modal
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.toggle('active');
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty! Please add items first.');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const itemsList = cart.map(item => `${item.name}: ${item.quantity} kg`).join('\n');
+
+            alert(`🎉 Order Confirmed!\n\nItems:\n${itemsList}\n\nTotal Amount You'll Receive: ₹${total}\n\nOur team will contact you shortly for pickup!\n\nThank you for helping the environment! 🌱`);
+
+            // Clear cart
+            cart = [];
+            updateCart();
+            toggleCart();
+        }
+
+        // Close modal on outside click
+        document.getElementById('cartModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                toggleCart();
+            }
+        });
+
+        // Contact Form Submission
+        function submitContactForm() {
+            const name = document.getElementById('customerName').value.trim();
+            const mobile = document.getElementById('customerMobile').value.trim();
+
+            // Validation
+            if (!name) {
+                alert('⚠️ Please enter your name');
+                return;
+            }
+
+            if (!mobile || mobile.length !== 10 || !/^[0-9]{10}$/.test(mobile)) {
+                alert('⚠️ Please enter a valid 10-digit mobile number');
+                return;
+            }
+
+            // Hide form and show contact details
+            document.getElementById('contactForm').style.display = 'none';
+            document.getElementById('contactDetails').classList.add('show');
+
+            // Show success message
+            setTimeout(() => {
+                alert(`✅ Thank you, ${name}!\n\nYour details have been submitted successfully.\nOur contact information is now visible below.\n\nWe'll reach out to you soon on ${mobile}!`);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
